@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عداد الاستغفار</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0f8ff; }
+  h1 { color: #2e8b57; }
+  #counter { font-size: 50px; margin: 20px; }
+  button { font-size: 20px; padding: 10px 20px; margin: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>عداد الاستغفار</h1>
+<div id="counter">0</div>
+<button onclick="increment()">استغفر الله</button>
+<button onclick="resetCounter()">إعادة ضبط</button>
+
+<script>
+// جلب العدد من التخزين المحلي أو البدء من صفر
+let count = localStorage.getItem('tasbeehCount') ? parseInt(localStorage.getItem('tasbeehCount')) : 0;
+document.getElementById('counter').innerText = count;
+
+// زيادة العدد وتخزينه
+function increment() {
+    count++;
+    document.getElementById('counter').innerText = count;
+    localStorage.setItem('tasbeehCount', count);
+}
+
+// إعادة ضبط العدد
+function resetCounter() {
+    count = 0;
+    document.getElementById('counter').innerText = count;
+    localStorage.setItem('tasbeehCount', count);
+}
+</script>
+</body>
+</html>
